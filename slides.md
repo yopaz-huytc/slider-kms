@@ -366,71 +366,6 @@ layout: default
 ---
 
 <!-- ════════════════════════════════════════════
-     SLIDE 5 – DEMO FLOW / EMBED WIDGET
-═══════════════════════════════════════════════ -->
-<script setup>
-import { onMounted } from 'vue'
-onMounted(() => {
-  const s = document.createElement('script')
-  s.src = 'https://dev.kms.yopaz.jp/dev-embed-widget/widget.js'
-  s.setAttribute('data-embed-token', 'emb_8c5895b09ae344d4835f4a1709612526')
-  s.defer = true
-  document.head.appendChild(s)
-})
-</script>
-
-# 🌐 Embed Widget – Điểm mạnh để bán hàng
-
-<div class="grid grid-cols-2 gap-6 mt-4">
-
-<div>
-
-<div v-click class="card mb-3" style="border-left:3px solid #63b3ed">
-  <div style="font-family:'JetBrains Mono',monospace; font-size:0.8rem; color:#68d391">
-    &lt;script src="https://kms.platform/widget.js"<br>
-    &nbsp;&nbsp;data-org="<span style="color:#f6ad55">your-org-id</span>"&gt;<br>
-    &lt;/script&gt;
-  </div>
-</div>
-
-<div v-click class="card mb-3">
-  <div style="font-size:0.9rem">
-    👉 Chỉ cần <strong style="color:#63b3ed">dán 3 dòng code</strong> vào website<br>
-    là chatbot hiện lên ngay góc phải
-  </div>
-</div>
-
-<div v-click class="card">
-  <ul style="margin:0; padding-left:1rem; font-size:0.9rem">
-    <li>User ẩn danh vẫn chat được</li>
-    <li>Track session – analytics đầy đủ</li>
-    <li>Customize màu sắc, logo thương hiệu</li>
-    <li>Phục vụ marketing + CSKH cùng lúc</li>
-  </ul>
-</div>
-
-</div>
-
-<div v-click style="display:flex; align-items:center; justify-content:center">
-  <div class="card glow" style="padding:0">
-    <img src="/screenshots/widget-demo.png" class="rounded-xl border border-blue-500/20 shadow-2xl" />
-
-  </div>
-</div>
-
-</div>
-
-<!--
-🎤 Script:
-- Tính năng embed này là điểm mạnh nhất để bán hàng
-- Khách hàng chỉ cần copy 3 dòng code, không cần dev
-- Bên phải là giao diện chatbot thực tế hiển thị trên website
-- Khách vào website → hỏi ngay → trả lời từ tài liệu của chính họ
--->
-
----
-
-<!-- ════════════════════════════════════════════
      SLIDE 6 – AI HOẠT ĐỘNG NHƯ THẾ NÀO
 ═══════════════════════════════════════════════ -->
 
@@ -571,78 +506,6 @@ onMounted(() => {
 - Hệ thống multi-tenant, scalable, và có realtime streaming
 - Có thể swap LLM provider dễ dàng: OpenAI, Gemini, hoặc self-host
 -->
-
----
-
-<!-- ════════════════════════════════════════════
-     SLIDE 8 – FLOW USER (sequence)
-═══════════════════════════════════════════════ -->
-
-# 🔄 Trải nghiệm người dùng – Realtime
-
-<div class="grid grid-cols-2 gap-6 mt-4">
-
-<div>
-
-<div v-click class="card mb-3" style="border-left:3px solid #63b3ed">
-  <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.3rem">
-    <span style="color:#63b3ed; font-weight:700; font-size:0.85rem">USER</span>
-    <span style="color:#718096; font-size:0.8rem">→ Frontend</span>
-  </div>
-  <div style="font-size:0.9rem">"Yopaz là công ty như thế nào ?"</div>
-</div>
-
-<div v-click class="card mb-3" style="border-left:3px solid #68d391">
-  <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.3rem">
-    <span style="color:#68d391; font-weight:700; font-size:0.85rem">BACKEND</span>
-    <span style="color:#718096; font-size:0.8rem">→ AI xử lý</span>
-  </div>
-  <div style="font-size:0.9rem">Search vector DB → tìm thấy <strong style="color:#63b3ed">3 đoạn liên quan</strong> → gửi vào LLM</div>
-</div>
-
-<div v-click class="card mb-3" style="border-left:3px solid #f6ad55">
-  <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.3rem">
-    <span style="color:#f6ad55; font-weight:700; font-size:0.85rem">LLM</span>
-    <span style="color:#718096; font-size:0.8rem">→ Streaming về</span>
-  </div>
-  <div style="font-size:0.9rem">Trả lời từng từ một qua WebSocket → hiển thị realtime</div>
-</div>
-
-<div v-click class="card" style="border-left:3px solid #c084fc">
-  <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.3rem">
-    <span style="color:#c084fc; font-weight:700; font-size:0.85rem">KẾT QUẢ</span>
-  </div>
-  <div style="font-size:0.9rem">Câu trả lời đầy đủ + <strong style="color:#68d391">trích dẫn nguồn tài liệu</strong></div>
-</div>
-
-</div>
-
-<div v-click>
-
-<div class="card" style="background:#0d1117; padding:0; overflow:hidden">
-  <div style="background:#1a2744; padding:0.6rem 1rem; font-size:0.8rem; color:#63b3ed; font-weight:600">
-    💬 Demo trả lời
-  </div>
-  <div style="padding:1rem; font-size:0.85rem; line-height:1.7">
-    <span style="color:#a0aec0">Yopaz là một công ty trách nhiệm hữu hạn (CÔNG TY TNHH YOPAZ). Công ty này có ban hành "NỘI QUY CÔNG TY" để điều chỉnh các hoạt động nội bộ. Nội quy được xây dựng dựa trên Bộ luật Lao động của Việt Nam và Điều lệ tổ chức và hoạt động của Công ty TNHH Yopaz. Nội quy bao gồm các quy định chính như: * Thời gian làm việc. * Trang phục làm việc. * Giữ gìn trật tự, an ninh, an toàn, vệ sinh tại nơi làm việc. * Quy tắc ứng xử và tác phong của cán bộ nhân viên. * Nguyên tắc bảo mật thông tin. * Các thỏa thuận đóng góp quỹ sinh hoạt công ty, bao gồm các hình thức xử lý vi phạm.</span>
-    <br><br>
-    <div style="border-top:1px solid rgba(99,179,237,0.15); padding-top:0.5rem; font-size:0.75rem; color:#718096">
-      📄 [Source 137]
-    </div>
-  </div>
-</div>
-
-</div>
-
-</div>
-
-<!--
-🎤 Script:
-- Đây là flow thực tế từ lúc user gõ đến lúc nhận trả lời
-- Chỉ 2-3 giây — nhanh hơn search Google
-- Quan trọng: có trích dẫn nguồn → khách hàng có thể verify
--->
-
 ---
 
 <!-- ════════════════════════════════════════════
@@ -792,6 +655,142 @@ const features = [
     ⚙️ <strong style="color:#718096">Roadmap:</strong> 4 tính năng
   </span>
 </div>
+---
+
+<!-- ════════════════════════════════════════════
+     SLIDE 5 – DEMO FLOW / EMBED WIDGET
+═══════════════════════════════════════════════ -->
+<script setup>
+import { onMounted } from 'vue'
+onMounted(() => {
+  const s = document.createElement('script')
+  s.src = 'https://dev.kms.yopaz.jp/dev-embed-widget/widget.js'
+  s.setAttribute('data-embed-token', 'emb_8c5895b09ae344d4835f4a1709612526')
+  s.defer = true
+  document.head.appendChild(s)
+})
+</script>
+
+# 🌐 Embed Widget
+
+<div class="grid grid-cols-2 gap-6 mt-4">
+
+<div>
+
+<div v-click class="card mb-3" style="border-left:3px solid #63b3ed">
+  <div style="font-family:'JetBrains Mono',monospace; font-size:0.8rem; color:#68d391">
+    &lt;script src="https://kms.platform/widget.js"<br>
+    &nbsp;&nbsp;data-org="<span style="color:#f6ad55">your-org-id</span>"&gt;<br>
+    &lt;/script&gt;
+  </div>
+</div>
+
+<div v-click class="card mb-3">
+  <div style="font-size:0.9rem">
+    👉 Chỉ cần <strong style="color:#63b3ed">thêm code đơn giản</strong> vào website<br>
+    là chatbot hiện lên ngay góc phải
+  </div>
+</div>
+
+<div v-click class="card">
+  <ul style="margin:0; padding-left:1rem; font-size:0.9rem">
+    <li>User ẩn danh vẫn chat được</li>
+    <li>Track session – analytics đầy đủ</li>
+    <li>Customize màu sắc, logo thương hiệu</li>
+    <li>Phục vụ marketing + CSKH cùng lúc</li>
+  </ul>
+</div>
+
+</div>
+
+<div v-click style="display:flex; align-items:center; justify-content:center">
+  <div class="card glow" style="padding:0">
+    <img src="/screenshots/widget-demo.png" class="rounded-xl border border-blue-500/20 shadow-2xl" />
+
+  </div>
+</div>
+
+</div>
+
+<!--
+🎤 Script:
+- Tính năng embed này là điểm mạnh nhất để bán hàng
+- Khách hàng chỉ cần copy 3 dòng code, không cần dev
+- Bên phải là giao diện chatbot thực tế hiển thị trên website
+- Khách vào website → hỏi ngay → trả lời từ tài liệu của chính họ
+-->
+
+
+---
+
+<!-- ════════════════════════════════════════════
+     SLIDE 8 – FLOW USER (sequence)
+═══════════════════════════════════════════════ -->
+
+# 🔄 Trải nghiệm người dùng – Realtime
+
+<div class="grid grid-cols-2 gap-6 mt-4">
+
+<div>
+
+<div v-click class="card mb-3" style="border-left:3px solid #63b3ed">
+  <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.3rem">
+    <span style="color:#63b3ed; font-weight:700; font-size:0.85rem">USER</span>
+    <span style="color:#718096; font-size:0.8rem">→ Frontend</span>
+  </div>
+  <div style="font-size:0.9rem">"Quy định của công ty về trang phục như thế nào ?"</div>
+</div>
+
+<div v-click class="card mb-3" style="border-left:3px solid #68d391">
+  <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.3rem">
+    <span style="color:#68d391; font-weight:700; font-size:0.85rem">BACKEND</span>
+    <span style="color:#718096; font-size:0.8rem">→ AI xử lý</span>
+  </div>
+  <div style="font-size:0.9rem">Search vector DB → tìm thấy <strong style="color:#63b3ed">2 đoạn liên quan</strong> → gửi vào LLM</div>
+</div>
+
+<div v-click class="card mb-3" style="border-left:3px solid #f6ad55">
+  <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.3rem">
+    <span style="color:#f6ad55; font-weight:700; font-size:0.85rem">LLM</span>
+    <span style="color:#718096; font-size:0.8rem">→ Streaming về</span>
+  </div>
+  <div style="font-size:0.9rem">Trả lời từng từ một qua WebSocket → hiển thị realtime</div>
+</div>
+
+<div v-click class="card" style="border-left:3px solid #c084fc">
+  <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.3rem">
+    <span style="color:#c084fc; font-weight:700; font-size:0.85rem">KẾT QUẢ</span>
+  </div>
+  <div style="font-size:0.9rem">Câu trả lời đầy đủ + <strong style="color:#68d391">trích dẫn nguồn tài liệu</strong></div>
+</div>
+
+</div>
+
+<div v-click>
+
+<div class="card" style="background:#0d1117; padding:0; overflow:hidden">
+  <div style="background:#1a2744; padding:0.6rem 1rem; font-size:0.8rem; color:#63b3ed; font-weight:600">
+    💬 Demo trả lời
+  </div>
+  <div style="padding:1rem; font-size:0.85rem; line-height:1.7">
+    <span style="color:#a0aec0">Công ty Yopaz quy định về trang phục như sau: * **Tại nơi làm việc:** CBNV được phép mặc trang phục tự do, thoải mái nhưng phải đảm bảo lịch sự, kín đáo, phù hợp với môi trường công sở và quy định chung của tòa nhà văn phòng. * **Khi gặp gỡ khách hàng:** CBNV cần mặc trang phục phù hợp với văn hóa, tính chất cuộc gặp và đối tượng khách hàng.</span>
+    <br><br>
+    <div style="border-top:1px solid rgba(99,179,237,0.15); padding-top:0.5rem; font-size:0.75rem; color:#718096">
+      📄 [Source 137]
+    </div>
+  </div>
+</div>
+
+</div>
+
+</div>
+
+<!--
+🎤 Script:
+- Đây là flow thực tế từ lúc user gõ đến lúc nhận trả lời
+- Chỉ 2-3 giây — nhanh hơn search Google
+- Quan trọng: có trích dẫn nguồn → khách hàng có thể verify
+-->
 
 ---
 
