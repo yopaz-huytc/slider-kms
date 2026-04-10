@@ -463,7 +463,7 @@ layout: default
 <div v-click class="card" style="border-top:3px solid #f6ad55; text-align:center">
   <div style="font-size:1.8rem">🧠</div>
   <div style="font-weight:700; color:#f6ad55; margin:0.3rem 0">AI Layer</div>
-  <div style="color:#a0aec0; font-size:0.85rem">Milvus Vector DB<br>OpenAI / Gemini LLM<br>Embedding model</div>
+  <div style="color:#a0aec0; font-size:0.85rem">Milvus Vector DB<br>OpenAI<br>Embedding model</div>
 </div>
 
 </div>
@@ -478,7 +478,7 @@ layout: default
     <span style="color:#718096">+</span>
     <span style="color:#f6ad55">Milvus</span>
     <span style="color:#718096">+</span>
-    <span style="color:#c084fc">LLM (OpenAI/Gemini)</span>
+    <span style="color:#c084fc">LLM (OpenAI)</span>
     <span style="color:#718096">+</span>
     <span style="color:#63b3ed">WebSocket</span>
   </div>
@@ -522,7 +522,6 @@ const activeImg = ref(null);
 const features = [
   { icon: '📂', label: 'ナレッジベース', sub: 'Folder · PDF/URL/Text · Phân quyền 3 cấp',       color: '#63b3ed', img: '/screenshots/core-feature-1.png', show:true },
   { icon: '💬', label: 'Chat AI + Staff',    sub: 'AI tự trả lời hoặc chuyển Staff tiếp nhận', color: '#68d391', img: '/screenshots/core-feature-2.png', show:true },
-  { icon: '🎫', label: 'Support Ticket (Dự kiến)', sub: 'Chat thread · AI hoặc Staff · 有人対応', color: '#68d391', img: '/screenshots/core-feature-3.png', show:true },
   { icon: '🌐', label: 'Embed Widget',        sub: 'Nhúng vào website · Token quản lý dễ dàng',    color: '#c084fc', img: '/screenshots/core-feature-4.png',  show:true },
   { icon: '🏢', label: 'Quản lý tổ chức',    sub: '組織管理 · Phòng ban · User & phân quyền',     color: '#63b3ed', img: '/screenshots/core-feature-5.png',  show:true  },
   { icon: '📊', label: 'Dashboard (Dự kiến)', sub: 'Hiệu suất · Câu hỏi phổ biến · Analytics',  color: '#68d391', img: '/screenshots/core-feature-6.png',  show:true },
@@ -610,7 +609,7 @@ const features = [
   </div>
   <div v-click class="flex items-start gap-2 mb-3">
     <span style="color:#63b3ed">▸</span>
-    <span><strong>ユーザー管理</strong> – Quản lý user toàn hệ thống <span class="badge badge-green" style="font-size:0.65rem">✓ Live</span></span>
+    <span><strong>ユーザー管理</strong> – Phát hành account Admin tổ chức <span class="badge badge-green" style="font-size:0.65rem">✓ Live</span></span>
   </div>
   <div v-click class="flex items-start gap-2 mb-3">
     <span style="color:#718096">▸</span>
@@ -679,8 +678,8 @@ onMounted(() => {
 
 <div v-click class="card mb-3" style="border-left:3px solid #63b3ed">
   <div style="font-family:'JetBrains Mono',monospace; font-size:0.8rem; color:#68d391">
-    &lt;script src="https://kms.platform/widget.js"<br>
-    &nbsp;&nbsp;data-org="<span style="color:#f6ad55">your-org-id</span>"&gt;<br>
+    &lt;script src="https://kms.yopaz.jp/dev-embed-widget/widget.js" data-embed-token= <br>
+"<span style="color:#f6ad55">emb_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</span>"&gt;<br>
     &lt;/script&gt;
   </div>
 </div>
@@ -773,10 +772,19 @@ onMounted(() => {
     💬 Demo trả lời
   </div>
   <div style="padding:1rem; font-size:0.85rem; line-height:1.7">
-    <span style="color:#a0aec0">Công ty Yopaz quy định về trang phục như sau: * **Tại nơi làm việc:** CBNV được phép mặc trang phục tự do, thoải mái nhưng phải đảm bảo lịch sự, kín đáo, phù hợp với môi trường công sở và quy định chung của tòa nhà văn phòng. * **Khi gặp gỡ khách hàng:** CBNV cần mặc trang phục phù hợp với văn hóa, tính chất cuộc gặp và đối tượng khách hàng.</span>
+    <span style="color:#a0aec0">Công ty Yopaz quy định về trang phục như sau: <br>
+Tại nơi làm việc:
+<ul>
+    <li>CBNV được phép mặc trang phục tự do, thoải mái nhưng phải đảm bảo lịch sự, kín đáo, phù hợp với môi trường công sở và quy định chung của tòa nhà văn phòng.</li>
+</ul>
+Khi gặp gỡ khách hàng:
+<ul>
+    <li>CBNV cần mặc trang phục phù hợp với văn hóa, tính chất cuộc gặp và đối tượng khách hàng.</li>
+</ul>
+</span>
     <br><br>
     <div style="border-top:1px solid rgba(99,179,237,0.15); padding-top:0.5rem; font-size:0.75rem; color:#718096">
-      📄 [Source 137]
+      📄 <span class="text-blue-200 underline">Nội-quy-01062023_1-99ea6e9e.pdf</span>
     </div>
   </div>
 </div>
@@ -837,7 +845,7 @@ onMounted(() => {
     </div>
     <div>
       <div class="stat-num">0</div>
-      <div class="stat-label">Rò rỉ dữ liệu</div>
+      <div class="stat-label">Rò rỉ knowledge</div>
     </div>
   </div>
 </div>
