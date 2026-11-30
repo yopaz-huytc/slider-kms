@@ -1,0 +1,7 @@
+allowBuilds:
+  esbuild: true
+minimumReleaseAgeExclude:
+  - '@slidev/cli@53.2.1'
+  - '@slidev/client@53.2.1'
+  - '@slidev/parser@53.2.1'
+  - '@slidev/types@53.2.1'

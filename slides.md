@@ -1,8 +1,8 @@
 ---
 theme: default
-title: Knowledge Management System
-info: Knowledge Management System – Biến tài liệu thành trợ lý AI 24/7
-class: text-center
+title: Yopaz KMS | Sales Playbook
+info: Tổng quan sản phẩm và tính năng theo vai trò
+class: cover-slide
 transition: slide-left
 mdc: true
 fonts:
@@ -11,971 +11,295 @@ fonts:
 highlighter: shiki
 ---
 
-<style>
-/* ─── Global Theme ─── */
-:root {
-  --c-bg: #0a0e1a;
-  --c-surface: #111827;
-  --c-border: rgba(99,179,237,0.15);
-  --c-accent: #63b3ed;
-  --c-accent2: #68d391;
-  --c-accent3: #f6ad55;
-  --c-text: #e2e8f0;
-  --c-muted: #718096;
-}
 
-/* Light mode override */
-html.light .slidev-layout {
-  background: #f8fafc !important;
-  color: #1a202c !important;
-}
-html.light .slidev-layout::before {
-  background-image:
-    linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-html.light h1 {
-  background: linear-gradient(135deg, #1a202c 0%, #2b6cb0 60%, #276749 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-html.light .card {
-  background: rgba(0,0,0,0.04);
-  border-color: rgba(0,0,0,0.1);
-}
 
-.slidev-layout {
-  background: var(--c-bg) !important;
-  color: var(--c-text) !important;
-  font-family: 'Be Vietnam Pro', sans-serif;
-}
-
-/* Animated grid background */
-.slidev-layout::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(99,179,237,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(99,179,237,0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.slidev-layout > * { position: relative; z-index: 1; }
-
-/* ─── Typography ─── */
-h1 {
-  font-size: 2.8rem !important;
-  font-weight: 800 !important;
-  background: linear-gradient(135deg, #fff 0%, var(--c-accent) 60%, var(--c-accent2) 100%);
-  -webkit-background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  background-clip: text !important;
-  line-height: 1.15 !important;
-  letter-spacing: -0.02em;
-}
-
-h2 {
-  color: var(--c-accent) !important;
-  font-weight: 600 !important;
-}
-
-h3 {
-  color: var(--c-accent2) !important;
-  font-weight: 600 !important;
-  font-size: 1.1rem !important;
-}
-
-/* ─── Cards ─── */
-.card {
-  background: rgba(255,255,255,0.04);
-  border: 1px solid var(--c-border);
-  border-radius: 12px;
-  padding: 1.25rem 1.5rem;
-  backdrop-filter: blur(8px);
-  transition: border-color 0.3s, transform 0.3s;
-}
-.card:hover {
-  border-color: rgba(99,179,237,0.4);
-  transform: translateY(-2px);
-}
-
-/* ─── Pill badge ─── */
-.badge {
-  display: inline-block;
-  padding: 2px 12px;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-.badge-blue  { background: rgba(99,179,237,0.15); color: var(--c-accent); border: 1px solid rgba(99,179,237,0.3); }
-.badge-green { background: rgba(104,211,145,0.15); color: var(--c-accent2); border: 1px solid rgba(104,211,145,0.3); }
-.badge-orange{ background: rgba(246,173,85,0.15); color: var(--c-accent3); border: 1px solid rgba(246,173,85,0.3); }
-
-/* ─── Animated list items ─── */
-.v-click-hidden { opacity: 0; transform: translateX(-12px); }
-li { margin-bottom: 0.5rem; line-height: 1.6; }
-
-/* ─── Stat block ─── */
-.stat-num {
-  font-size: 2.8rem;
-  font-weight: 800;
-  background: linear-gradient(135deg, var(--c-accent), var(--c-accent2));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  line-height: 1;
-}
-.stat-label { color: var(--c-muted); font-size: 0.85rem; margin-top: 4px; }
-
-/* ─── Code block ─── */
-.slidev-code { background: #0d1117 !important; border: 1px solid var(--c-border) !important; border-radius: 10px !important; }
-
-/* ─── Mermaid ─── */
-.mermaid svg { background: transparent !important; }
-
-/* ─── Timeline ─── */
-.timeline-step {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-.timeline-dot {
-  width: 36px; height: 36px; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 1.1rem; flex-shrink: 0;
-  border: 2px solid var(--c-accent);
-  background: rgba(99,179,237,0.1);
-}
-.timeline-arrow {
-  font-size: 1.4rem; color: var(--c-accent);
-  animation: pulse-arrow 1.5s ease-in-out infinite;
-}
-@keyframes pulse-arrow { 0%,100%{opacity:0.4;} 50%{opacity:1;} }
-
-/* ─── Glow effect ─── */
-.glow {
-  box-shadow: 0 0 24px rgba(99,179,237,0.25);
-}
-
-/* ─── Bottom bar ─── */
-.slide-footer {
-  position: fixed; bottom: 1rem; right: 1.5rem;
-  font-size: 0.7rem; color: var(--c-muted);
-  display: flex; gap: 1rem; align-items: center;
-}
-</style>
-
-<!-- ════════════════════════════════════════════
-     SLIDE 1 – HERO
-═══════════════════════════════════════════════ -->
-
-<div class="flex flex-col items-center justify-center h-full gap-6" style="padding-top:1rem">
-
-<div class="badge badge-blue">Yopaz KMS · 2026</div>
-
-# 🚀 Knowledge Management System
-
-<p style="font-size:1.35rem; color:#a0aec0; max-width:560px; line-height:1.6; margin:0">
-Biến <strong style="color:#63b3ed">tài liệu doanh nghiệp</strong> thành<br>
-<strong style="color:#68d391">trợ lý AI tự động 24/7</strong>
-</p>
-
-<div class="flex gap-4 mt-4">
-  <div class="card glow" style="padding:0.6rem 1.4rem; text-align:center">
-    <div class="stat-num">10×</div>
-    <div class="stat-label">Tốc độ phản hồi</div>
+<div class="slide-body">
+  <div class="cover-art"><div class="cover-orbit"></div></div>
+  <div class="eyebrow mt-5">YOPAZ KMS · SALES PLAYBOOK</div>
+  <div style="max-width:62%; padding-top:2.4rem">
+    <div class="pill" style="border-color:#39517c;background:#172849;color:#c7d6f2">TỪ TRI THỨC ĐẾN HỖ TRỢ</div>
+    <h1 style="font-size:3.55rem !important;margin-top:1.2rem">KMS là gì?<br><span style="color:#b8ed55">Bán giá trị nào?</span></h1>
+    <p class="lead" style="font-size:1.12rem">Bản giới thiệu giúp Sale kể rõ câu chuyện sản phẩm, hiểu từng vai trò và dẫn khách hàng vào một buổi demo có mục tiêu.</p>
+    <div class="flex flex-wrap gap-2 mt-5"><span class="pill" style="background:#18294b;color:white;border-color:#39517c">Kho tri thức</span><span class="pill" style="background:#18294b;color:white;border-color:#39517c">Chat AI</span><span class="pill" style="background:#18294b;color:white;border-color:#39517c">Helpdesk</span><span class="pill" style="background:#18294b;color:white;border-color:#39517c">Widget</span></div>
   </div>
-  <div class="card" style="padding:0.6rem 1.4rem; text-align:center">
-    <div class="stat-num">80%</div>
-    <div class="stat-label">Giảm câu hỏi lặp</div>
-  </div>
-  <div class="card" style="padding:0.6rem 1.4rem; text-align:center">
-    <div class="stat-num">24/7</div>
-    <div class="stat-label">Không cần nhân sự</div>
-  </div>
+  <div class="cover-chip">Tổng quan + tính năng theo Role<br><span style="color:#b8ed55">Dùng để giới thiệu và khảo sát nhu cầu</span></div>
 </div>
 
-</div>
-
-<!--
-🎤 Script:
-- Xin chào mọi người, hôm nay em trình bày về AI Document Platform
-- Đây là hệ thống giúp doanh nghiệp biến tài liệu thành trợ lý AI hoạt động 24/7
-- Chỉ 3 con số: 10 lần nhanh hơn, giảm 80% câu hỏi lặp, và không cần nhân sự trực đêm
--->
-
----
-layout: default
----
-
-<!-- ════════════════════════════════════════════
-     SLIDE 2 – VẤN ĐỀ
-═══════════════════════════════════════════════ -->
-
-# 😓 Vấn đề doanh nghiệp đang gặp
-
-<div class="grid grid-cols-2 gap-4 mt-6">
-
-<div v-click class="card" style="border-left: 3px solid #fc8181">
-  <div style="font-size:1.5rem">📂</div>
-  <h3 style="color:#fc8181 !important; margin:0.4rem 0">Tài liệu rải rác</h3>
-  <p style="color:#a0aec0; font-size:0.9rem; margin:0">Drive, email, Notion, Zalo... không ai biết cái nào đúng nhất</p>
-</div>
-
-<div v-click class="card" style="border-left: 3px solid #f6ad55">
-  <div style="font-size:1.5rem">⏱️</div>
-  <h3 style="color:#f6ad55 !important; margin:0.4rem 0">Tìm kiếm mất thời gian</h3>
-  <p style="color:#a0aec0; font-size:0.9rem; margin:0">Nhân viên mất 1–2 giờ/ngày chỉ để tìm thông tin</p>
-</div>
-
-<div v-click class="card" style="border-left: 3px solid #63b3ed">
-  <div style="font-size:1.5rem">🙋</div>
-  <h3 style="color:#63b3ed !important; margin:0.4rem 0">Trả lời thủ công</h3>
-  <p style="color:#a0aec0; font-size:0.9rem; margin:0">Khách hỏi → phải có người trực → không scale được</p>
-</div>
-
-<div v-click class="card" style="border-left: 3px solid #68d391">
-  <div style="font-size:1.5rem">🧠</div>
-  <h3 style="color:#68d391 !important; margin:0.4rem 0">Tri thức bị lãng phí</h3>
-  <p style="color:#a0aec0; font-size:0.9rem; margin:0">Tài liệu chất lượng cao nhưng không ai dùng được hết</p>
-</div>
-
-</div>
-
-<!--
-🎤 Script:
-- Doanh nghiệp đang gặp 4 vấn đề cốt lõi — bấm từng cái để reveal
-- Tài liệu phân tán, tìm kiếm chậm, phải trực để trả lời, tri thức bị lãng phí
-- Đây không phải vấn đề của 1 công ty — đây là bài toán của hầu hết doanh nghiệp VN
--->
+<!-- Gợi ý Sale: Đừng mở đầu bằng thuật ngữ AI. Hãy hỏi khách đang muốn giúp ai tìm thông tin hoặc xử lý yêu cầu nào. -->
 
 ---
 
-<!-- ════════════════════════════════════════════
-     SLIDE 3 – GIẢI PHÁP
-═══════════════════════════════════════════════ -->
-
-# 💡 Giải pháp: 3 bước đơn giản
-
-<div class="flex items-center justify-center gap-3 mt-8" style="flex-wrap:wrap">
-
-<div v-click class="card glow" style="text-align:center; min-width:160px">
-  <div style="font-size:2.5rem">📤</div>
-  <div style="font-weight:700; font-size:1.1rem; margin:0.4rem 0; color:#63b3ed">1. Upload</div>
-  <div style="color:#a0aec0; font-size:0.85rem">PDF, Word, Excel, URL...</div>
-</div>
-
-<div v-click class="timeline-arrow">→</div>
-
-<div v-click class="card glow" style="text-align:center; min-width:160px">
-  <div style="font-size:2.5rem">🤖</div>
-  <div style="font-weight:700; font-size:1.1rem; margin:0.4rem 0; color:#68d391">2. AI học</div>
-  <div style="color:#a0aec0; font-size:0.85rem">Đọc, hiểu, lập chỉ mục ngữ nghĩa</div>
-</div>
-
-<div v-click class="timeline-arrow">→</div>
-
-<div v-click class="card glow" style="text-align:center; min-width:160px">
-  <div style="font-size:2.5rem">💬</div>
-  <div style="font-weight:700; font-size:1.1rem; margin:0.4rem 0; color:#f6ad55">3. Trả lời</div>
-  <div style="color:#a0aec0; font-size:0.85rem">Chat tự nhiên, có nguồn trích dẫn</div>
-</div>
-
-</div>
-
-<div v-click class="card mt-8" style="text-align:center; border-color:rgba(104,211,145,0.3); background:rgba(104,211,145,0.05)">
-  <p style="margin:0; color:#68d391; font-weight:600">
-    ✅ Không cần cài đặt phức tạp · Không cần training AI · Chạy được trong ngày
-  </p>
-</div>
-
-<!--
-🎤 Script:
-- Giải pháp cực kỳ đơn giản: Upload → AI học → Trả lời
-- Không cần kỹ thuật phức tạp, không cần training model
-- Doanh nghiệp có thể chạy được ngay trong ngày
--->
-
----
-
-<!-- ════════════════════════════════════════════
-     SLIDE 4 – GIÁ TRỊ (2 đối tượng)
-═══════════════════════════════════════════════ -->
-
-# ⭐ Giá trị mang lại
-
-<div class="grid grid-cols-2 gap-6 mt-6">
-
-<div class="card" style="border-top: 3px solid #63b3ed">
-  <div class="badge badge-blue mb-3">🏢 Cho Doanh Nghiệp</div>
-
-  <div v-click class="flex items-start gap-2 mb-3">
-    <span style="color:#68d391">▸</span>
-    <span><strong>Giảm chi phí nhân sự</strong> – không cần team trực CSKH 24/7</span>
-  </div>
-  <div v-click class="flex items-start gap-2 mb-3">
-    <span style="color:#68d391">▸</span>
-    <span><strong>Trả lời nhất quán</strong> – không còn sai sót do con người</span>
-  </div>
-  <div v-click class="flex items-start gap-2 mb-3">
-    <span style="color:#68d391">▸</span>
-    <span><strong>Chuẩn hóa tri thức</strong> – tài liệu luôn được tìm thấy đúng</span>
-  </div>
-  <div v-click class="flex items-start gap-2">
-    <span style="color:#68d391">▸</span>
-    <span><strong>Scale không giới hạn</strong> – 1 hay 10,000 câu hỏi như nhau</span>
-  </div>
-</div>
-
-<div class="card" style="border-top: 3px solid #f6ad55">
-  <div class="badge badge-orange mb-3">💰 Cho Sales</div>
-
-  <div v-click class="flex items-start gap-2 mb-3">
-    <span style="color:#f6ad55">▸</span>
-    <span><strong>Chatbot website</strong> – bán cho e-commerce, landing page</span>
-  </div>
-  <div v-click class="flex items-start gap-2 mb-3">
-    <span style="color:#f6ad55">▸</span>
-    <span><strong>AI nội bộ</strong> – bán cho HR, Legal, Finance dùng nội bộ</span>
-  </div>
-  <div v-click class="flex items-start gap-2 mb-3">
-    <span style="color:#f6ad55">▸</span>
-    <span><strong>CSKH tự động</strong> – giảm tải call center, hotline</span>
-  </div>
-  <div v-click class="flex items-start gap-2">
-    <span style="color:#f6ad55">▸</span>
-    <span><strong>Upsell dễ</strong> – thêm tài liệu = thêm gói, recurring revenue</span>
-  </div>
-</div>
-
-</div>
-
-<!--
-🎤 Script:
-- Phân ra 2 góc nhìn: kỹ thuật và kinh doanh
-- Với doanh nghiệp: tiết kiệm chi phí + scale không giới hạn
-- Với sales team: 3 gói sản phẩm rõ ràng có thể chào bán ngay
--->
-
----
-
-<!-- ════════════════════════════════════════════
-     SLIDE 6 – AI HOẠT ĐỘNG NHƯ THẾ NÀO
-═══════════════════════════════════════════════ -->
-
-# 🧠 AI hoạt động như thế nào?
-
-<div class="grid grid-cols-2 gap-6 mt-4">
-
-<div>
-<div class="badge badge-blue mb-3">Bước 1 – Xử lý tài liệu</div>
-
-<div v-click class="flex flex-col gap-2">
-  <div class="timeline-step">
-    <div class="timeline-dot">📤</div>
-    <div style="font-size:0.9rem"><strong>Upload</strong> – PDF, Word, URL, Excel</div>
-  </div>
-  <div style="padding-left:1.1rem; color:#718096; font-size:0.75rem">↓</div>
-  <div class="timeline-step">
-    <div class="timeline-dot">✂️</div>
-    <div style="font-size:0.9rem"><strong>Chunk</strong> – Cắt thành đoạn nhỏ ~500 tokens</div>
-  </div>
-  <div style="padding-left:1.1rem; color:#718096; font-size:0.75rem">↓</div>
-  <div class="timeline-step">
-    <div class="timeline-dot">🔢</div>
-    <div style="font-size:0.9rem"><strong>Embedding</strong> – Chuyển thành vector số học</div>
-  </div>
-  <div style="padding-left:1.1rem; color:#718096; font-size:0.75rem">↓</div>
-  <div class="timeline-step">
-    <div class="timeline-dot">🗄️</div>
-    <div style="font-size:0.9rem"><strong>Vector DB</strong> – Lưu vào Milvus để search nhanh</div>
-  </div>
-</div>
-</div>
-
-<div>
-<div class="badge badge-green mb-3">Bước 2 – Trả lời câu hỏi</div>
-
-<div v-click class="flex flex-col gap-2">
-  <div class="timeline-step">
-    <div class="timeline-dot" style="border-color:#68d391">❓</div>
-    <div style="font-size:0.9rem"><strong>User hỏi</strong> – Câu hỏi tự nhiên</div>
-  </div>
-  <div style="padding-left:1.1rem; color:#718096; font-size:0.75rem">↓</div>
-  <div class="timeline-step">
-    <div class="timeline-dot" style="border-color:#68d391">🔍</div>
-    <div style="font-size:0.9rem"><strong>Semantic Search</strong> – Tìm đoạn liên quan nhất</div>
-  </div>
-  <div style="padding-left:1.1rem; color:#718096; font-size:0.75rem">↓</div>
-  <div class="timeline-step">
-    <div class="timeline-dot" style="border-color:#68d391">📝</div>
-    <div style="font-size:0.9rem"><strong>Context</strong> – Gửi ngữ cảnh vào LLM</div>
-  </div>
-  <div style="padding-left:1.1rem; color:#718096; font-size:0.75rem">↓</div>
-  <div class="timeline-step">
-    <div class="timeline-dot" style="border-color:#68d391">✅</div>
-    <div style="font-size:0.9rem"><strong>Trả lời</strong> – Câu trả lời chính xác + nguồn</div>
-  </div>
-</div>
-</div>
-
-</div>
-
-<div v-click class="card mt-4" style="background:rgba(99,179,237,0.05); border-color:rgba(99,179,237,0.2); text-align:center">
-  <span style="color:#a0aec0; font-size:0.85rem">💡 AI <strong style="color:#63b3ed">không tự bịa</strong> – chỉ trả lời dựa trên tài liệu bạn cung cấp · Có trích dẫn nguồn rõ ràng</span>
-</div>
-
-<!--
-🎤 Script:
-- Với tech: đây là RAG architecture chuẩn
-- Với non-tech: giải thích đơn giản là AI đọc tài liệu, nhớ hết, rồi trả lời câu hỏi
-- Điểm quan trọng: AI không bịa — chỉ dùng tài liệu của chính công ty bạn
--->
-
----
-
-<!-- ════════════════════════════════════════════
-     SLIDE 7 – KIẾN TRÚC (cho tech)
-═══════════════════════════════════════════════ -->
-
-# 🏗️ Kiến trúc hệ thống
-
-<div class="grid grid-cols-3 gap-4 mt-4">
-
-<div v-click class="card" style="border-top:3px solid #63b3ed; text-align:center">
-  <div style="font-size:1.8rem">⚡</div>
-  <div style="font-weight:700; color:#63b3ed; margin:0.3rem 0">Frontend</div>
-  <div style="color:#a0aec0; font-size:0.85rem">Next.js 15<br>React + TailwindCSS<br>Socket.io client</div>
-</div>
-
-<div v-click class="card" style="border-top:3px solid #68d391; text-align:center">
-  <div style="font-size:1.8rem">⚙️</div>
-  <div style="font-weight:700; color:#68d391; margin:0.3rem 0">Backend</div>
-  <div style="color:#a0aec0; font-size:0.85rem">FastAPI (Python)<br>PostgreSQL<br>Socket realtime</div>
-</div>
-
-<div v-click class="card" style="border-top:3px solid #f6ad55; text-align:center">
-  <div style="font-size:1.8rem">🧠</div>
-  <div style="font-weight:700; color:#f6ad55; margin:0.3rem 0">AI Layer</div>
-  <div style="color:#a0aec0; font-size:0.85rem">Milvus Vector DB<br>OpenAI / Gemini LLM<br>Embedding model</div>
-</div>
-
-</div>
-
-<div v-click class="card mt-4" style="padding:1rem 1.5rem">
-  <div style="display:flex; gap:1rem; align-items:center; flex-wrap:wrap; justify-content:center; font-size:0.85rem; color:#a0aec0">
-    <span>Next.js</span>
-    <span style="color:#718096">⟷</span>
-    <span style="color:#63b3ed">FastAPI</span>
-    <span style="color:#718096">⟷</span>
-    <span style="color:#68d391">PostgreSQL</span>
-    <span style="color:#718096">+</span>
-    <span style="color:#f6ad55">Milvus</span>
-    <span style="color:#718096">+</span>
-    <span style="color:#c084fc">LLM (OpenAI/Gemini)</span>
-    <span style="color:#718096">+</span>
-    <span style="color:#63b3ed">WebSocket</span>
-  </div>
-</div>
-
-<div v-click class="grid grid-cols-3 gap-3 mt-3">
-  <div class="card" style="text-align:center; padding:0.6rem; background:rgba(104,211,145,0.05)">
-    <div style="color:#68d391; font-weight:600; font-size:0.85rem">✓ Multi-tenant</div>
-    <div style="color:#718096; font-size:0.75rem">Mỗi org độc lập</div>
-  </div>
-  <div class="card" style="text-align:center; padding:0.6rem; background:rgba(99,179,237,0.05)">
-    <div style="color:#63b3ed; font-weight:600; font-size:0.85rem">✓ Scalable</div>
-    <div style="color:#718096; font-size:0.75rem">Horizontal scale</div>
-  </div>
-  <div class="card" style="text-align:center; padding:0.6rem; background:rgba(246,173,85,0.05)">
-    <div style="color:#f6ad55; font-weight:600; font-size:0.85rem">✓ Realtime</div>
-    <div style="color:#718096; font-size:0.75rem">Streaming response</div>
-  </div>
-</div>
-
-<!--
-🎤 Script:
-- Đây là stack chuẩn production
-- Frontend Next.js, Backend FastAPI Python, Vector DB Milvus
-- Hệ thống multi-tenant, scalable, và có realtime streaming
-- Có thể swap LLM provider dễ dàng: OpenAI, Gemini, hoặc self-host
--->
----
-
-<!-- ════════════════════════════════════════════
-     SLIDE 9 – TÍNH NĂNG
-═══════════════════════════════════════════════ -->
-
-# 🧩 Tính năng chính
-
-<script setup>
-import { ref } from 'vue';
-
-const activeImg = ref(null);
-
-const features = [
-  { icon: '📂', label: 'ナレッジベース', sub: 'Folder · PDF/URL/Text · Phân quyền 3 cấp',       color: '#63b3ed', img: '/screenshots/core-feature-1.png', show:true },
-  { icon: '💬', label: 'Chat AI + Staff',    sub: 'AI tự trả lời hoặc chuyển Staff tiếp nhận', color: '#68d391', img: '/screenshots/core-feature-2.png', show:true },
-  { icon: '🎫', label: 'Support Ticket (Dự kiến)', sub: 'Chat thread · AI hoặc Staff · 有人対応', color: '#68d391', img: '/screenshots/core-feature-3.png', show:true },
-  { icon: '🌐', label: 'Embed Widget',        sub: 'Nhúng vào website · Token quản lý dễ dàng',    color: '#c084fc', img: '/screenshots/core-feature-4.png',  show:true },
-  { icon: '🏢', label: 'Quản lý tổ chức',    sub: '組織管理 · Phòng ban · User & phân quyền',     color: '#63b3ed', img: '/screenshots/core-feature-5.png',  show:true  },
-  { icon: '📊', label: 'Dashboard (Dự kiến)', sub: 'Hiệu suất · Câu hỏi phổ biến · Analytics',  color: '#68d391', img: '/screenshots/core-feature-6.png',  show:true },
-]
-</script>
-
-<div class="grid grid-cols-3 gap-4 mt-4">
-  <div
-    v-for="f in features"
-    :key="f.label"
-    v-click
-    class="card"
-    style="text-align:center; cursor:pointer; transition: transform 0.2s"
-    @click="activeImg = f.img"
-    @mouseenter="$event.currentTarget.style.transform='scale(1.03)'"
-    @mouseleave="$event.currentTarget.style.transform='scale(1)'"
-  >
-    <div style="font-size:2rem">{{ f.icon }}</div>
-    <div :style="`font-weight:700; color:${f.color}; margin:0.4rem 0`">{{ f.label }}</div>
-    <div style="color:#a0aec0; font-size:0.82rem">{{ f.sub }}</div>
-    <div v-if="f.show" :style="`font-size:0.7rem; color:${f.color}; margin-top:0.4rem; opacity:0.7`">🖼 Xem ảnh</div>
-  </div>
-</div>
-
-<!-- Lightbox overlay -->
-<Teleport to="body">
-  <div
-    v-if="activeImg"
-    @click="activeImg = null"
-    style="
-      position:fixed; inset:0; z-index:9999;
-      background:rgba(0,0,0,0.85);
-      display:flex; align-items:center; justify-content:center;
-      cursor:zoom-out;
-      backdrop-filter: blur(4px);
-    "
-  >
-    <div @click.stop style="position:relative; max-width:85vw; max-height:85vh">
-      <img
-        :src="activeImg"
-        style="
-          max-width:85vw; max-height:82vh;
-          border-radius:12px;
-          border: 1px solid rgba(99,179,237,0.3);
-          box-shadow: 0 0 60px rgba(99,179,237,0.2);
-          object-fit:contain;
-        "
-      />
-      <button
-        @click="activeImg = null"
-        style="
-          position:absolute; top:-14px; right:-14px;
-          background:#1a202c; border:1px solid rgba(99,179,237,0.3);
-          color:#fff; border-radius:50%;
-          width:32px; height:32px; font-size:1rem;
-          cursor:pointer; display:flex; align-items:center; justify-content:center;
-        "
-      >✕</button>
-    </div>
-  </div>
-</Teleport>
-
-<!--
-🎤 Script:
-- 6 tính năng core, bấm từng cái để reveal
-- Điểm bán hàng quan trọng: hỗ trợ tiếng Việt tốt
-- Analytics giúp khách biết khách hàng họ đang hỏi gì nhiều nhất
--->
----
-
-<!-- ════════════════════════════════════════════
-     SLIDE 10b – QUẢN LÝ TỔ CHỨC
-═══════════════════════════════════════════════ -->
-
-# 🏢 Quản lý tổ chức – 2 cấp Admin
-
-<div class="grid grid-cols-2 gap-6 mt-4">
-
-<div class="card" style="border-top:3px solid #63b3ed">
-  <div class="badge badge-blue mb-3">👑 System Admin</div>
-
-  <div v-click class="flex items-start gap-2 mb-3">
-    <span style="color:#63b3ed">▸</span>
-    <span><strong>組織管理</strong> – Tạo & cấu hình tổ chức <span class="badge badge-green" style="font-size:0.65rem">✓ Live</span></span>
-  </div>
-  <div v-click class="flex items-start gap-2 mb-3">
-    <span style="color:#63b3ed">▸</span>
-    <span><strong>ユーザー管理</strong> – Quản lý user toàn hệ thống <span class="badge badge-green" style="font-size:0.65rem">✓ Live</span></span>
-  </div>
-  <div v-click class="flex items-start gap-2 mb-3">
-    <span style="color:#718096">▸</span>
-    <span style="color:#718096"><strong>組織サポート</strong> – Tiếp nhận support từ org <span class="badge" style="font-size:0.65rem; background:rgba(113,128,150,0.15); color:#718096; border:1px solid rgba(113,128,150,0.3)">Roadmap</span></span>
-  </div>
-  <div v-click class="flex items-start gap-2">
-    <span style="color:#718096">▸</span>
-    <span style="color:#718096"><strong>通知</strong> – Gửi thông báo toàn hệ thống <span class="badge" style="font-size:0.65rem; background:rgba(113,128,150,0.15); color:#718096; border:1px solid rgba(113,128,150,0.3)">Roadmap</span></span>
-  </div>
-</div>
-
-<div class="card" style="border-top:3px solid #68d391">
-  <div class="badge badge-green mb-3">🏢 Org Admin</div>
-
-  <div v-click class="flex items-start gap-2 mb-2">
-    <span style="color:#68d391">▸</span>
-    <span><strong>ナレッジベース</strong> – Folder, file, visibility <span class="badge badge-green" style="font-size:0.65rem">✓ Live</span></span>
-  </div>
-  <div v-click class="flex items-start gap-2 mb-2">
-    <span style="color:#68d391">▸</span>
-    <span><strong>Chat + 有人対応</strong> – AI & Staff ticket <span class="badge badge-green" style="font-size:0.65rem">✓ Live</span></span>
-  </div>
-  <div v-click class="flex items-start gap-2 mb-2">
-    <span style="color:#68d391">▸</span>
-    <span><strong>Embed Widget</strong> – Token & cấu hình widget <span class="badge badge-green" style="font-size:0.65rem">✓ Live</span></span>
-  </div>
-  <div v-click class="flex items-start gap-2 mb-2">
-    <span style="color:#68d391">▸</span>
-    <span><strong>部門 & ユーザー管理</strong> – Phòng ban & nhân sự <span class="badge badge-green" style="font-size:0.65rem">✓ Live</span></span>
-  </div>
-  <div v-click class="flex items-start gap-2">
-    <span style="color:#718096">▸</span>
-    <span style="color:#718096"><strong>Dashboard · 問い合わせ</strong> – Thống kê & inquiry <span class="badge" style="font-size:0.65rem; background:rgba(113,128,150,0.15); color:#718096; border:1px solid rgba(113,128,150,0.3)">Roadmap</span></span>
-  </div>
-</div>
-
-</div>
-
-<div v-click class="card mt-4" style="text-align:center; padding:0.6rem; background:rgba(104,211,145,0.05); border-color:rgba(104,211,145,0.2)">
-  <span style="font-size:0.85rem; color:#a0aec0">
-    🟢 <strong style="color:#68d391">Đã live:</strong> 6 tính năng &nbsp;·&nbsp;
-    ⚙️ <strong style="color:#718096">Roadmap:</strong> 4 tính năng
-  </span>
-</div>
----
-
-<!-- ════════════════════════════════════════════
-     SLIDE 5 – DEMO FLOW / EMBED WIDGET
-═══════════════════════════════════════════════ -->
-<script setup>
-import { onMounted } from 'vue'
-onMounted(() => {
-  const s = document.createElement('script')
-  s.src = 'https://dev.kms.yopaz.jp/dev-embed-widget/widget.js'
-  s.setAttribute('data-embed-token', 'emb_8c5895b09ae344d4835f4a1709612526')
-  s.defer = true
-  document.head.appendChild(s)
-})
-</script>
-
-# 🌐 Embed Widget
-
-<div class="grid grid-cols-2 gap-6 mt-4">
-
-<div>
-
-<div v-click class="card mb-3" style="border-left:3px solid #63b3ed">
-  <div style="font-family:'JetBrains Mono',monospace; font-size:0.8rem; color:#68d391">
-    &lt;script src="https://kms.platform/widget.js"<br>
-    &nbsp;&nbsp;data-org="<span style="color:#f6ad55">your-org-id</span>"&gt;<br>
-    &lt;/script&gt;
-  </div>
-</div>
-
-<div v-click class="card mb-3">
-  <div style="font-size:0.9rem">
-    👉 Chỉ cần <strong style="color:#63b3ed">thêm code đơn giản</strong> vào website<br>
-    là chatbot hiện lên ngay góc phải
-  </div>
-</div>
-
-<div v-click class="card">
-  <ul style="margin:0; padding-left:1rem; font-size:0.9rem">
-    <li>User ẩn danh vẫn chat được</li>
-    <li>Track session – analytics đầy đủ</li>
-    <li>Customize màu sắc, logo thương hiệu</li>
-    <li>Phục vụ marketing + CSKH cùng lúc</li>
-  </ul>
-</div>
-
-</div>
-
-<div v-click style="display:flex; align-items:center; justify-content:center">
-  <div class="card glow" style="padding:0">
-    <img src="/screenshots/widget-demo.png" class="rounded-xl border border-blue-500/20 shadow-2xl" />
-
-  </div>
-</div>
-
-</div>
-
-<!--
-🎤 Script:
-- Tính năng embed này là điểm mạnh nhất để bán hàng
-- Khách hàng chỉ cần copy 3 dòng code, không cần dev
-- Bên phải là giao diện chatbot thực tế hiển thị trên website
-- Khách vào website → hỏi ngay → trả lời từ tài liệu của chính họ
--->
-
-
----
-
-<!-- ════════════════════════════════════════════
-     SLIDE 8 – FLOW USER (sequence)
-═══════════════════════════════════════════════ -->
-
-# 🔄 Trải nghiệm người dùng – Realtime
-
-<div class="grid grid-cols-2 gap-6 mt-4">
-
-<div>
-
-<div v-click class="card mb-3" style="border-left:3px solid #63b3ed">
-  <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.3rem">
-    <span style="color:#63b3ed; font-weight:700; font-size:0.85rem">USER</span>
-    <span style="color:#718096; font-size:0.8rem">→ Frontend</span>
-  </div>
-  <div style="font-size:0.9rem">"Quy định của công ty về trang phục như thế nào ?"</div>
-</div>
-
-<div v-click class="card mb-3" style="border-left:3px solid #68d391">
-  <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.3rem">
-    <span style="color:#68d391; font-weight:700; font-size:0.85rem">BACKEND</span>
-    <span style="color:#718096; font-size:0.8rem">→ AI xử lý</span>
-  </div>
-  <div style="font-size:0.9rem">Search vector DB → tìm thấy <strong style="color:#63b3ed">2 đoạn liên quan</strong> → gửi vào LLM</div>
-</div>
-
-<div v-click class="card mb-3" style="border-left:3px solid #f6ad55">
-  <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.3rem">
-    <span style="color:#f6ad55; font-weight:700; font-size:0.85rem">LLM</span>
-    <span style="color:#718096; font-size:0.8rem">→ Streaming về</span>
-  </div>
-  <div style="font-size:0.9rem">Trả lời từng từ một qua WebSocket → hiển thị realtime</div>
-</div>
-
-<div v-click class="card" style="border-left:3px solid #c084fc">
-  <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.3rem">
-    <span style="color:#c084fc; font-weight:700; font-size:0.85rem">KẾT QUẢ</span>
-  </div>
-  <div style="font-size:0.9rem">Câu trả lời đầy đủ + <strong style="color:#68d391">trích dẫn nguồn tài liệu</strong></div>
-</div>
-
-</div>
-
-<div v-click>
-
-<div class="card" style="background:#0d1117; padding:0; overflow:hidden">
-  <div style="background:#1a2744; padding:0.6rem 1rem; font-size:0.8rem; color:#63b3ed; font-weight:600">
-    💬 Demo trả lời
-  </div>
-  <div style="padding:1rem; font-size:0.85rem; line-height:1.7">
-    <span style="color:#a0aec0">Công ty Yopaz quy định về trang phục như sau: * **Tại nơi làm việc:** CBNV được phép mặc trang phục tự do, thoải mái nhưng phải đảm bảo lịch sự, kín đáo, phù hợp với môi trường công sở và quy định chung của tòa nhà văn phòng. * **Khi gặp gỡ khách hàng:** CBNV cần mặc trang phục phù hợp với văn hóa, tính chất cuộc gặp và đối tượng khách hàng.</span>
-    <br><br>
-    <div style="border-top:1px solid rgba(99,179,237,0.15); padding-top:0.5rem; font-size:0.75rem; color:#718096">
-      📄 [Source 137]
-    </div>
-  </div>
-</div>
-
-</div>
-
-</div>
-
-<!--
-🎤 Script:
-- Đây là flow thực tế từ lúc user gõ đến lúc nhận trả lời
-- Chỉ 2-3 giây — nhanh hơn search Google
-- Quan trọng: có trích dẫn nguồn → khách hàng có thể verify
--->
-
----
-
-<!-- ════════════════════════════════════════════
-     SLIDE 10 – MULTI-TENANT
-═══════════════════════════════════════════════ -->
-
-# 🏢 Multi-tenant – Bán cho nhiều khách cùng lúc
-
+<div class="slide-body">
+<div class="eyebrow">01 · TÓM TẮT 30 GIÂY</div>
+# Không chỉ là chatbot
+<p class="lead">KMS nối ba việc thường bị rời rạc: quản lý tri thức, trả lời câu hỏi và xử lý phần cần con người hỗ trợ.</p>
 <div class="grid grid-cols-3 gap-4 mt-6">
-
-<div v-click class="card glow" style="text-align:center">
-  <div style="font-size:1.8rem">🏪</div>
-  <div style="font-weight:700; color:#63b3ed; margin:0.4rem 0">Công ty A</div>
-  <div style="font-size:0.8rem; color:#a0aec0">Knowledge: Sản phẩm, giá<br>
-  <span style="color:#68d391">✓ Tách biệt hoàn toàn</span></div>
+  <div class="card card-blue"><div class="big-number">01</div><div class="card-title mt-3">Tri thức được tổ chức</div><div class="card-copy">Tài liệu được đưa vào folder, phân loại và xử lý để người dùng có thể tra cứu.</div></div>
+  <div class="card card-cyan"><div class="big-number" style="color:var(--cyan)">02</div><div class="card-title mt-3">AI tìm ngữ cảnh liên quan</div><div class="card-copy">Câu hỏi được đối chiếu với nội dung tri thức trước khi gửi ngữ cảnh tới mô hình.</div></div>
+  <div class="card card-orange"><div class="big-number" style="color:#e27b1b">03</div><div class="card-title mt-3">Helpdesk tiếp tục xử lý</div><div class="card-copy">Chat ghi nhận trao đổi với Helpdesk. Ticket được tạo/xem ở màn Organization Admin và trao đổi trong inbox Administrator.</div></div>
 </div>
-
-<div v-click class="card glow" style="text-align:center">
-  <div style="font-size:1.8rem">🏥</div>
-  <div style="font-weight:700; color:#68d391; margin:0.4rem 0">Bệnh viện B</div>
-  <div style="font-size:0.8rem; color:#a0aec0">Knowledge: Quy trình, thuốc<br>
-  <span style="color:#68d391">✓ Tách biệt hoàn toàn</span></div>
+<div class="tip mt-5"><strong>Cách nói với khách:</strong> “KMS giúp nhân viên tìm câu trả lời từ tài liệu của doanh nghiệp và tạo đường tiếp nối tới đội hỗ trợ khi cần.”</div>
 </div>
-
-<div v-click class="card glow" style="text-align:center">
-  <div style="font-size:1.8rem">🏫</div>
-  <div style="font-weight:700; color:#f6ad55; margin:0.4rem 0">Trường C</div>
-  <div style="font-size:0.8rem; color:#a0aec0">Knowledge: Giáo trình, nội quy<br>
-  <span style="color:#68d391">✓ Tách biệt hoàn toàn</span></div>
-</div>
-
-</div>
-
-<div v-click class="card mt-6" style="text-align:center; padding:1rem 2rem">
-  <div style="display:flex; justify-content:center; gap:3rem; flex-wrap:wrap">
-    <div>
-      <div class="stat-num">1</div>
-      <div class="stat-label">Hạ tầng duy nhất</div>
-    </div>
-    <div>
-      <div class="stat-num">∞</div>
-      <div class="stat-label">Khách hàng</div>
-    </div>
-    <div>
-      <div class="stat-num">0</div>
-      <div class="stat-label">Rò rỉ dữ liệu</div>
-    </div>
-  </div>
-</div>
-
-<!--
-🎤 Script:
-- Multi-tenant nghĩa là 1 hệ thống phục vụ nhiều khách hàng
-- Mỗi org có knowledge riêng, không bị lẫn lộn
-- Cho sales: 1 hạ tầng → bán cho nhiều khách → margin cao
--->
 
 ---
 
-<!-- ════════════════════════════════════════════
-     SLIDE 11 – USE CASE + PRICING GỢI Ý
-═══════════════════════════════════════════════ -->
-
-# 💼 Use Case & Cơ hội bán hàng
-
-<div class="grid grid-cols-3 gap-4 mt-4">
-
-<div v-click class="card" style="border-top:3px solid #63b3ed">
-  <div style="font-size:1.5rem; margin-bottom:0.5rem">🌐</div>
-  <div style="font-weight:700; color:#63b3ed; margin-bottom:0.5rem">Chatbot Website</div>
-  <div style="font-size:0.85rem; color:#a0aec0; margin-bottom:0.8rem">E-commerce, Landing page, B2B website muốn tư vấn khách tự động</div>
-  <div class="badge badge-blue">Target: Marketing team</div>
+<div class="slide-body">
+<div class="eyebrow">02 · NỖI ĐAU KHÁCH HÀNG</div>
+# Bắt đầu bằng vấn đề họ đang gặp
+<p class="lead">Dùng các câu hỏi dưới đây để xác định đúng điểm nghẽn, thay vì đưa ra lời hứa chung.</p>
+<div class="grid grid-cols-2 gap-4 mt-5">
+  <div class="card card-blue"><span class="pill pill-blue">TÌM THÔNG TIN</span><div class="card-title mt-3">Nhân viên tìm hướng dẫn ở đâu?</div><div class="card-copy">Tài liệu có thể nằm ở nhiều thư mục, email hoặc công cụ khác nhau; người dùng chưa biết bản nào nên tin cậy.</div></div>
+  <div class="card card-orange"><span class="pill pill-orange">CÂU HỎI LẶP LẠI</span><div class="card-title mt-3">Đội hỗ trợ đang trả lời việc gì nhiều lần?</div><div class="card-copy">Câu hỏi quen thuộc có thể chiếm thời gian của Helpdesk hoặc người giữ kiến thức chuyên môn.</div></div>
+  <div class="card card-purple"><span class="pill pill-purple">THEO DÕI XỬ LÝ</span><div class="card-title mt-3">Yêu cầu đang được quản lý thế nào?</div><div class="card-copy">Khi trao đổi nằm rải rác, khó biết ai phụ trách, trạng thái nào đang chờ và cần phản hồi gì.</div></div>
+  <div class="card card-lime"><span class="pill pill-green">CHIA SẺ KIẾN THỨC</span><div class="card-title mt-3">Tri thức phụ thuộc vào một vài người?</div><div class="card-copy">Khi hướng dẫn chưa được ghi lại và tìm kiếm thuận tiện, việc bàn giao hoặc đào tạo sẽ khó hơn.</div></div>
 </div>
-
-<div v-click class="card" style="border-top:3px solid #68d391">
-  <div style="font-size:1.5rem; margin-bottom:0.5rem">🏢</div>
-  <div style="font-weight:700; color:#68d391; margin-bottom:0.5rem">AI Nội bộ</div>
-  <div style="font-size:0.85rem; color:#a0aec0; margin-bottom:0.8rem">HR, Legal, Finance cần tra cứu nội quy, hợp đồng, quy trình nhanh</div>
-  <div class="badge badge-green">Target: HR / Legal / Ops</div>
+<div class="tip mt-5">Chỉ tiếp tục với vấn đề khách xác nhận. Không gắn các con số tiết kiệm hoặc tỷ lệ tự động hóa nếu chưa có số liệu thử nghiệm của chính khách hàng.</div>
 </div>
-
-<div v-click class="card" style="border-top:3px solid #f6ad55">
-  <div style="font-size:1.5rem; margin-bottom:0.5rem">📞</div>
-  <div style="font-weight:700; color:#f6ad55; margin-bottom:0.5rem">CSKH Tự động</div>
-  <div style="font-size:0.85rem; color:#a0aec0; margin-bottom:0.8rem">Giảm tải hotline, tự động trả lời 80% câu hỏi thường gặp</div>
-  <div class="badge badge-orange">Target: CSKH Manager</div>
-</div>
-
-</div>
-
-<div v-click class="card mt-4" style="background:rgba(104,211,145,0.05); border-color:rgba(104,211,145,0.2)">
-  <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap">
-    <div style="font-size:1rem">💡</div>
-    <div style="font-size:0.9rem"><strong style="color:#68d391">Upsell path:</strong> <span style="color:#a0aec0">Bắt đầu với chatbot website → Mở rộng ra AI nội bộ → Thêm CSKH → Recurring MRR tăng dần</span></div>
-  </div>
-</div>
-
-<!--
-🎤 Script:
-- 3 use case với 3 target buyer rõ ràng, sales có thể tiếp cận đúng người
-- Bắt đầu nhỏ rồi upsell — đây là cách xây MRR bền vững
--->
 
 ---
 
-<!-- ════════════════════════════════════════════
-     SLIDE 12 – KẾT LUẬN
-═══════════════════════════════════════════════ -->
-
-<div class="flex flex-col items-center justify-center h-full gap-5">
-
-<div class="badge badge-green">Tóm tắt</div>
-
-# 🎯 Đây không chỉ là chatbot
-
-<p style="color:#a0aec0; font-size:1.1rem; max-width:600px; text-align:center; line-height:1.7; margin:0">
-  Đây là <strong style="color:#63b3ed">nền tảng AI</strong> giúp doanh nghiệp<br>
-  <strong style="color:#68d391">tận dụng tri thức của chính họ</strong> để phục vụ tốt hơn,<br>
-  nhanh hơn, và <strong style="color:#f6ad55">tiết kiệm hơn</strong>
-</p>
-
-<div class="grid grid-cols-3 gap-4 mt-2">
-  <div v-click class="card" style="text-align:center">
-    <div style="font-size:1.5rem">⚡</div>
-    <div style="color:#63b3ed; font-weight:600; margin:0.3rem 0; font-size:0.9rem">Setup trong ngày</div>
-    <div style="color:#718096; font-size:0.8rem">Không cần training AI</div>
-  </div>
-  <div v-click class="card" style="text-align:center">
-    <div style="font-size:1.5rem">🔐</div>
-    <div style="color:#68d391; font-weight:600; margin:0.3rem 0; font-size:0.9rem">Dữ liệu an toàn</div>
-    <div style="color:#718096; font-size:0.8rem">Multi-tenant, phân quyền</div>
-  </div>
-  <div v-click class="card" style="text-align:center">
-    <div style="font-size:1.5rem">📈</div>
-    <div style="color:#f6ad55; font-weight:600; margin:0.3rem 0; font-size:0.9rem">ROI rõ ràng</div>
-    <div style="color:#718096; font-size:0.8rem">Đo được bằng số</div>
-  </div>
+<div class="slide-body">
+<div class="eyebrow">03 · BẢN ĐỒ TÍNH NĂNG</div>
+# Một nền tảng, nhiều điểm hỗ trợ
+<p class="lead">Chọn phần phù hợp với nhu cầu ưu tiên; không cần giới thiệu mọi menu trong buổi đầu.</p>
+<div class="grid grid-cols-3 gap-3 mt-5">
+  <div class="card card-blue"><div style="font-size:1.55rem">📚</div><div class="card-title">Knowledge Base</div><div class="card-copy">Folder, category; nhập nội dung, tệp hoặc URL; theo dõi trạng thái xử lý và tra cứu.</div></div>
+  <div class="card card-cyan"><div style="font-size:1.55rem">🤖</div><div class="card-title">Chat AI</div><div class="card-copy">Thread hội thoại, lịch sử, câu hỏi và câu trả lời dựa trên ngữ cảnh tìm được.</div></div>
+  <div class="card card-orange"><div style="font-size:1.55rem">🎧</div><div class="card-title">Helpdesk Chat</div><div class="card-copy">Màn Chat cho Helpdesk xem thread và tiếp tục trao đổi với người dùng.</div></div>
+  <div class="card card-pink"><div style="font-size:1.55rem">🎫</div><div class="card-title">Support Ticket</div><div class="card-copy">Có màn hình tạo/xem ticket cho Organization Admin và inbox quản trị cho Administrator; cách phản hồi, chỉnh sửa phụ thuộc role.</div></div>
+  <div class="card card-purple"><div style="font-size:1.55rem">🌐</div><div class="card-title">Embed Widget</div><div class="card-copy">Chat trên website với cấu hình giao diện, domain và token.</div></div>
+  <div class="card card-lime"><div style="font-size:1.55rem">📈</div><div class="card-title">Quản trị & theo dõi</div><div class="card-copy">User, phòng ban, dashboard, review, thông báo và log LLM theo role.</div></div>
 </div>
-
+<div class="tip mt-4">Khi demo, đăng nhập đúng role và đi theo menu đang hiện trên FE; các luồng trong slide bên dưới đều gắn với một màn hình người dùng có thể mở.</div>
 </div>
-
-<!--
-🎤 Script:
-- Kết lại: đây là platform, không phải chatbot đơn thuần
-- 3 điểm bán: nhanh setup, an toàn, ROI đo được
-- Sẵn sàng cho Q&A
--->
 
 ---
 
-<!-- ════════════════════════════════════════════
-     SLIDE 13 – Q&A
-═══════════════════════════════════════════════ -->
-
-<div class="flex flex-col items-center justify-center h-full gap-6">
-
-<div style="font-size:4rem; animation: bounce 2s ease-in-out infinite">🙋</div>
-
-# Q&A
-
-<p style="color:#a0aec0; font-size:1.1rem; margin:0">Câu hỏi nào cũng welcome!</p>
-
-<div class="grid grid-cols-2 gap-4 mt-4" style="max-width:500px; width:100%">
-  <div class="card" style="text-align:center; padding:0.8rem">
-    <div style="color:#718096; font-size:0.8rem; margin-bottom:0.2rem">Về kỹ thuật</div>
-    <div style="font-size:0.9rem">Architecture, security, performance...</div>
+<div class="slide-body">
+<div class="eyebrow">04 · LUỒNG HOẠT ĐỘNG</div>
+# Tài liệu → tìm kiếm → câu trả lời → hỗ trợ
+<div class="grid grid-cols-2 gap-5 mt-5">
+  <div class="space-y-3">
+    <div class="card flex gap-3"><span class="number">1</span><div><div class="card-title">Nạp tri thức</div><div class="card-copy">Người có quyền tạo nội dung từ văn bản, tệp hoặc URL và sắp xếp vào folder.</div></div></div>
+    <div class="card flex gap-3"><span class="number" style="background:var(--cyan)">2</span><div><div class="card-title">Xử lý và lập chỉ mục</div><div class="card-copy">Sau khi tải lên, xem trạng thái xử lý ngay trong kho tri thức.</div></div></div>
+    <div class="card flex gap-3"><span class="number" style="background:var(--purple)">3</span><div><div class="card-title">Người dùng hỏi</div><div class="card-copy">Chat tìm những đoạn có liên quan theo cấu hình và quyền truy cập.</div></div></div>
+    <div class="card flex gap-3"><span class="number" style="background:#df791e">4</span><div><div class="card-title">AI trả lời, Helpdesk tiếp nối</div><div class="card-copy">Staff tiếp tục qua chat hỗ trợ; Organization Admin tạo ticket từ Support Tickets, Administrator trao đổi trong inbox.</div></div></div>
   </div>
-  <div class="card" style="text-align:center; padding:0.8rem">
-    <div style="color:#718096; font-size:0.8rem; margin-bottom:0.2rem">Về kinh doanh</div>
-    <div style="font-size:0.9rem">Pricing, roadmap, use case...</div>
+  <div class="card" style="background:#111e38;color:white;border:0;min-height:330px">
+    <div class="pill" style="background:#20375f;color:#d9e7ff;border-color:#36527d">MINH HỌA HỘI THOẠI</div>
+    <div class="mt-5 rounded-2xl" style="background:#1e3154;padding:1rem;color:#fff">“Tôi cần làm gì khi quên mật khẩu VPN?”</div>
+    <div class="mt-3 rounded-2xl" style="background:#e8f1ff;padding:1rem;color:#14213d">AI tìm nội dung liên quan trong tài liệu hướng dẫn đã được nạp và trả lời theo ngữ cảnh tìm thấy.</div>
+    <div class="mt-3 rounded-2xl" style="background:#fff1dd;padding:.8rem;color:#704310;font-size:.78rem">Nếu chưa giải quyết được, Staff tiếp tục bằng hội thoại chat; Organization Admin có thể mở màn Support Ticket để tạo ticket.</div>
   </div>
 </div>
-
+<div class="tip mt-4">Không mô tả AI là “tự học tài liệu” hoặc “không bao giờ bịa”. Câu trả lời phụ thuộc nội dung, trạng thái lập chỉ mục và cấu hình; hãy kiểm chứng bằng câu hỏi thật.</div>
 </div>
 
-<style scoped>
-@keyframes bounce {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
-}
-</style>
+---
 
-<!--
-🎤 Script:
-- Cảm ơn mọi người đã theo dõi
-- Mình sẵn sàng trả lời câu hỏi về bất kỳ khía cạnh nào
--->
+<div class="slide-body">
+<div class="eyebrow">05 · TỔNG QUAN ROLE</div>
+# Ai dùng? Ai quản trị? Ai xử lý?
+<div class="grid grid-cols-5 gap-2 mt-5">
+  <div class="card card-blue"><div class="role-icon">🛠</div><div class="card-title mt-3">Administrator</div><div class="card-copy">Quản trị hệ thống và tổ chức.</div></div>
+  <div class="card card-cyan"><div class="role-icon">🏢</div><div class="card-title mt-3">Organization Admin</div><div class="card-copy">Quản trị người dùng và vận hành trong tổ chức.</div></div>
+  <div class="card card-orange"><div class="role-icon">🎧</div><div class="card-title mt-3">Helpdesk</div><div class="card-copy">Dùng chat hỗ trợ và kho tri thức. Helpdesk xem được danh sách/chi tiết ticket, nhưng FE chỉ cho người tạo ticket gửi phản hồi.</div></div>
+  <div class="card card-purple"><div class="role-icon">👩‍💼</div><div class="card-title mt-3">Staff</div><div class="card-copy">Tra cứu tri thức, hỏi AI và mở hội thoại hỗ trợ.</div></div>
+  <div class="card card-lime"><div class="role-icon">🌍</div><div class="card-title mt-3">Guest</div><div class="card-copy">Khách dùng widget website.</div></div>
+</div>
+<div class="card mt-4">
+  <div class="row"><div class="row-label">Luồng đơn giản</div><div class="row-copy"><strong>Administrator</strong> quản lý hệ thống → <strong>Organization Admin</strong> cấu hình tổ chức → <strong>Helpdesk</strong> xử lý → <strong>Staff/Guest</strong> sử dụng.</div></div>
+  <div class="row"><div class="row-label">Menu theo role</div><div class="row-copy">Administrator, Organization Admin, Helpdesk và Staff có các menu khác nhau; chỉ demo những màn đang hiện với role đăng nhập.</div></div>
+</div>
+<div class="tip mt-4">Trong buổi demo, đăng nhập đúng role để người xem thấy chính xác menu và thao tác được cấp.</div>
+</div>
+
+---
+
+<div class="slide-body">
+<div class="eyebrow">06 · ROLE CHI TIẾT 1/5</div>
+<div class="role-head"><div class="role-icon" style="background:#eaf0ff">🛠</div><div><span class="pill pill-blue">QUẢN TRỊ HỆ THỐNG</span><h1>Administrator</h1></div></div>
+<p class="lead">Người vận hành KMS ở phạm vi toàn hệ thống, làm việc trong khu vực quản trị riêng.</p>
+<div class="card">
+  <div class="row"><div class="row-label">Tổ chức</div><div class="row-copy">Tạo, xem, cập nhật và quản lý vòng đời tổ chức; tạo Organization Admin và kích hoạt tài khoản.</div></div>
+  <div class="row"><div class="row-label">Tài khoản admin</div><div class="row-copy">Mở mục System Administrators để xem và quản lý tài khoản quản trị.</div></div>
+  <div class="row"><div class="row-label">Hộp thư tổ chức</div><div class="row-copy">Mở danh sách/chi tiết ticket, lọc, trả lời trao đổi và chỉnh tiêu đề, mô tả, ưu tiên, trạng thái trong màn quản trị.</div></div>
+  <div class="row"><div class="row-label">Thông báo</div><div class="row-copy">Quản lý nội dung thông báo và xem thông báo của khu vực admin.</div></div>
+  <div class="row"><div class="row-label">Giám sát AI</div><div class="row-copy">Tra cứu LLM logs và chi tiết lần gọi; dùng số liệu hệ thống đã ghi nhận để trao đổi về mức sử dụng.</div></div>
+</div>
+<div class="tip mt-4">Buổi demo theo menu Administrator: tổ chức, tài khoản quản trị, hộp thư ticket, thông báo và LLM Logs.</div>
+</div>
+
+---
+
+<div class="slide-body">
+<div class="eyebrow">07 · ROLE CHI TIẾT 2/5</div>
+<div class="role-head"><div class="role-icon" style="background:#e5f8fc">🏢</div><div><span class="pill" style="background:#e9f9fc;color:#08758b;border-color:#bdeaf2">QUẢN TRỊ TỔ CHỨC</span><h1>Organization Admin</h1></div></div>
+<p class="lead">Đầu mối cấu hình người dùng, nội dung tri thức và kênh hỗ trợ của một tổ chức.</p>
+<div class="grid grid-cols-2 gap-3 mt-4">
+  <div class="card card-cyan"><div class="card-title">Người dùng & phòng ban</div><div class="card-copy">Tạo và quản lý user trong phạm vi tổ chức; tổ chức cây phòng ban và thành viên.</div></div>
+  <div class="card card-blue"><div class="card-title">Tri thức</div><div class="card-copy">Quản lý folder, nhập văn bản/tệp/URL, cập nhật nội dung và theo dõi xử lý.</div></div>
+  <div class="card card-orange"><div class="card-title">Chat & ticket</div><div class="card-copy">Mở chat; tạo ticket, xem danh sách/chi tiết và trao đổi trên ticket do mình tạo khi còn mở; chỉnh ưu tiên/danh mục ticket của mình.</div></div>
+  <div class="card card-purple"><div class="card-title">Widget website</div><div class="card-copy">Cấu hình diện mạo, domain và token; một số thao tác nhạy cảm cần role phù hợp.</div></div>
+  <div class="card card-lime"><div class="card-title">Theo dõi hoạt động</div><div class="card-copy">Dashboard và LLM Stats/Logs trong menu.</div></div>
+  <div class="card"><div class="card-title">Review hội thoại</div><div class="card-copy">Mở Review Management từ menu để xem đánh giá hội thoại.</div></div>
+</div>
+<div class="tip mt-4"><strong>Sale có thể nói:</strong> “Quản trị viên tổ chức kiểm soát ai dùng, nhóm nào thấy nội dung và kênh nào nhận hội thoại.” Khi demo, cho thấy các menu và danh sách người dùng/phòng ban đang hiển thị trong tổ chức.</div>
+</div>
+
+---
+
+<div class="slide-body">
+<div class="eyebrow">08 · ROLE CHI TIẾT 3/5</div>
+<div class="role-head"><div class="role-icon" style="background:#fff2e3">🎧</div><div><span class="pill pill-orange">NHÂN VIÊN HỖ TRỢ</span><h1>Helpdesk</h1></div></div>
+<p class="lead">Người hỗ trợ khách qua chat và tra cứu tri thức từ các màn hình có trong menu Helpdesk.</p>
+<div class="grid grid-cols-3 gap-3 mt-4">
+  <div class="card card-orange"><div class="big-number" style="color:#e27b1b">01</div><div class="card-title mt-3">Nhận chat</div><div class="card-copy">Mở chat, đọc thread và trả lời người dùng trong giao diện Helpdesk.</div></div>
+  <div class="card card-pink"><div class="big-number" style="color:var(--pink)">02</div><div class="card-title mt-3">Ticket trong giao diện</div><div class="card-copy">Có mục xem danh sách/chi tiết. FE chỉ bật ô phản hồi ticket cho người tạo; Helpdesk vẫn có thể hỗ trợ qua chat.</div></div>
+  <div class="card card-blue"><div class="big-number">03</div><div class="card-title mt-3">Duy trì tri thức</div><div class="card-copy">Mở kho tri thức để tìm và làm việc với nội dung theo quyền hiển thị trên màn hình.</div></div>
+</div>
+<div class="card mt-4">
+  <div class="row"><div class="row-label">Menu Helpdesk</div><div class="row-copy">Dashboard, chat, kho tri thức, inquiry và danh sách/chi tiết ticket.</div></div>
+  <div class="row"><div class="row-label">Giới hạn ticket</div><div class="row-copy">Trong chi tiết ticket, ô gửi phản hồi chỉ bật cho người tạo ticket. Không giới thiệu Helpdesk như đang xử lý phản hồi ticket end-to-end.</div></div>
+  <div class="row"><div class="row-label">Phạm vi quản trị</div><div class="row-copy">Helpdesk dùng các trang có trong menu của mình; không quản lý tổ chức, người dùng hoặc phòng ban.</div></div>
+</div>
+<div class="tip mt-4">Demo vòng chat với Helpdesk. Ticket chỉ demo ở vai trò Organization Admin (tạo/xem ticket của mình) hoặc Administrator (inbox, trả lời, chỉnh trạng thái).</div>
+</div>
+
+---
+
+<div class="slide-body">
+<div class="eyebrow">09 · ROLE CHI TIẾT 4/5</div>
+<div class="role-head"><div class="role-icon" style="background:#f1ebff">👩‍💼</div><div><span class="pill pill-purple">NHÂN VIÊN NỘI BỘ</span><h1>Staff</h1></div></div>
+<p class="lead">Người dùng cuối trong doanh nghiệp: tự tra cứu trước, liên hệ hỗ trợ khi chưa đủ thông tin.</p>
+<div class="grid grid-cols-2 gap-3 mt-4">
+  <div class="card card-purple"><div class="card-title">🔎 Tìm và đọc tri thức</div><div class="card-copy">Duyệt nội dung, lọc folder/category và tra cứu câu trả lời.</div></div>
+  <div class="card card-blue"><div class="card-title">💬 Hỏi AI hoặc chat hỗ trợ</div><div class="card-copy">Đặt câu hỏi trong Chat AI và xem lại các thread của mình.</div></div>
+  <div class="card card-orange"><div class="card-title">🎧 Chuyển sang hỗ trợ</div><div class="card-copy">Dùng nút đổi chế độ trong giao diện chat để tiếp tục với đội hỗ trợ.</div></div>
+  <div class="card card-lime"><div class="card-title">🚫 Không có menu ticket</div><div class="card-copy">Menu Staff chỉ có chat và kho tri thức. “Tạo yêu cầu” trong chat mở một hội thoại, không phải ticket.</div></div>
+</div>
+<div class="card mt-4" style="background:#fff4e8;border-color:#ffd9b0"><div class="card-title">Phân biệt quyền đọc và quyền quản trị</div><div class="card-copy">Staff dùng màn hình chat và kho tri thức; không có menu quản lý người dùng, phòng ban, widget hoặc support ticket.</div></div>
+<div class="tip mt-4">Ví dụ kể cho khách: “Nhân viên tìm quy trình nghỉ phép, hỏi AI bằng ngôn ngữ tự nhiên, rồi mở hội thoại chat nếu cần người hỗ trợ.” </div>
+</div>
+
+---
+
+<div class="slide-body">
+<div class="eyebrow">10 · ROLE CHI TIẾT 5/5</div>
+<div class="role-head"><div class="role-icon" style="background:#f2f9e7">🌍</div><div><span class="pill pill-green">KHÁCH TRUY CẬP WEBSITE</span><h1>Guest / Widget Visitor</h1></div></div>
+<p class="lead">Khách website dùng widget công khai; đây không phải tài khoản đăng nhập vào portal nội bộ.</p>
+<div class="grid grid-cols-3 gap-3 mt-4">
+  <div class="card card-lime"><div class="card-title">1 · Mở widget</div><div class="card-copy">Website nhúng script của widget do tổ chức cấu hình.</div></div>
+  <div class="card card-blue"><div class="card-title">2 · Tạo hội thoại</div><div class="card-copy">Khách mở cuộc trò chuyện trên widget đã được tổ chức cấu hình cho website.</div></div>
+  <div class="card card-purple"><div class="card-title">3 · Hỏi và đánh giá</div><div class="card-copy">Khách trò chuyện trong widget; sau khi kết thúc, có thể gửi đánh giá khi luồng review được bật.</div></div>
+</div>
+<div class="card mt-4">
+  <div class="row"><div class="row-label">Cấu hình</div><div class="row-copy">Organization Admin cấu hình appearance, token và domain cho phép; token không nên chia sẻ công khai trong tài liệu bán hàng.</div></div>
+  <div class="row"><div class="row-label">Giới hạn</div><div class="row-copy">Guest chỉ thấy widget trên website được tổ chức cấu hình; không có menu hoặc tài khoản portal nội bộ.</div></div>
+</div>
+<div class="tip mt-4">Demo widget trên domain thử nghiệm được duyệt; không nhúng token môi trường thật vào slide hoặc tài liệu gửi khách.</div>
+</div>
+
+---
+
+<div class="slide-body">
+<div class="eyebrow">11 · TÍNH NĂNG CHI TIẾT</div>
+# Kho tri thức và Chat AI
+<div class="grid grid-cols-2 gap-4 mt-4">
+  <div class="card card-blue">
+    <span class="pill pill-blue">KNOWLEDGE BASE</span>
+    <div class="card-title mt-3">Tạo nguồn tri thức có tổ chức</div>
+    <div class="row"><div class="row-label">Đầu vào</div><div class="row-copy">Văn bản, tệp, URL.</div></div>
+    <div class="row"><div class="row-label">Tổ chức</div><div class="row-copy">Folder và category; tìm/lọc, phân trang và sắp xếp.</div></div>
+    <div class="row"><div class="row-label">Vận hành</div><div class="row-copy">Theo dõi trạng thái; xem chi tiết/chunks; retry mục lỗi; cập nhật hoặc xóa theo quyền.</div></div>
+    <div class="row"><div class="row-label">Ai quản lý?</div><div class="row-copy">Organization Admin và Helpdesk mở Knowledge Base từ menu; Staff mở Knowledge Base để xem và tìm nội dung.</div></div>
+  </div>
+  <div class="card card-purple">
+    <span class="pill pill-purple">CHAT AI</span>
+    <div class="card-title mt-3">Hỏi bằng ngôn ngữ tự nhiên</div>
+    <div class="row"><div class="row-label">Thread</div><div class="row-copy">Lưu câu hỏi, câu trả lời và lịch sử hội thoại.</div></div>
+    <div class="row"><div class="row-label">Ngữ cảnh</div><div class="row-copy">Tìm đoạn tri thức liên quan theo cấu hình, quyền và nội dung đã index.</div></div>
+    <div class="row"><div class="row-label">Trao đổi</div><div class="row-copy">Trong giao diện chat, Staff có thể hỏi AI và chuyển sang chế độ hỗ trợ.</div></div>
+    <div class="row"><div class="row-label">Đánh giá</div><div class="row-copy">Organization Admin mở Review Management để xem đánh giá hội thoại.</div></div>
+  </div>
+</div>
+<div class="tip mt-4">Sau khi tải tài liệu, kiểm tra trạng thái xử lý trong Knowledge Base rồi thử câu hỏi trực tiếp trên màn Chat AI.</div>
+</div>
+
+---
+
+<div class="slide-body">
+<div class="eyebrow">12 · TÍNH NĂNG CHI TIẾT</div>
+# Ticket, Widget và theo dõi vận hành
+<div class="grid grid-cols-3 gap-3 mt-4">
+  <div class="card card-orange"><div class="card-title">🎫 Ticket</div><div class="row"><div class="row-label">Tạo</div><div class="row-copy">Tiêu đề, mô tả, ưu tiên, danh mục.</div></div><div class="row"><div class="row-label">Trao đổi</div><div class="row-copy">Xem/gửi tin nhắn và đính kèm tệp khi thao tác được bật trên màn hình ticket.</div></div><div class="row"><div class="row-label">Thao tác trong FE</div><div class="row-copy">Organization Admin tạo/xem ticket và trao đổi trên ticket của mình khi còn mở; Administrator có inbox, phản hồi và chỉnh trạng thái. Helpdesk xem được nhưng không phản hồi ticket do người khác tạo.</div></div></div>
+  <div class="card card-purple"><div class="card-title">🌐 Widget</div><div class="row"><div class="row-label">Giao diện</div><div class="row-copy">Màu, biểu tượng/lời chào, vị trí, auto-open.</div></div><div class="row"><div class="row-label">Kiểm soát</div><div class="row-copy">Trong Embed Widget, Organization Admin xem snippet nhúng, cấu hình domain, token và phần hiển thị.</div></div><div class="row"><div class="row-label">Dùng</div><div class="row-copy">Khách mở widget, trò chuyện và kết thúc hội thoại từ giao diện.</div></div></div>
+  <div class="card card-cyan"><div class="card-title">📈 Theo dõi</div><div class="row"><div class="row-label">Dashboard</div><div class="row-copy">Organization Admin và Helpdesk mở Dashboard từ menu để xem tổng quan/chỉ số đang hiển thị.</div></div><div class="row"><div class="row-label">LLM logs</div><div class="row-copy">Administrator mở LLM Logs; Organization Admin mở LLM Stats/Logs từ menu để xem các lần gọi và chỉ số trên màn hình.</div></div><div class="row"><div class="row-label">Review</div><div class="row-copy">Organization Admin mở Review Management để xem đánh giá hội thoại.</div></div></div>
+</div>
+<div class="tip mt-4">Không demo Support Ticket bằng Staff: FE không có menu này; hộp tạo yêu cầu trong chat chỉ mở hội thoại. Với Helpdesk, không demo gửi phản hồi ticket vì giao diện khóa thao tác khi người dùng không phải người tạo ticket.</div>
+</div>
+
+---
+
+<div class="slide-body">
+<div class="eyebrow">13 · KỊCH BẢN DEMO</div>
+# Demo 5 bước, bám theo câu hỏi thật
+<div class="grid grid-cols-5 gap-2 mt-5">
+  <div class="card card-blue"><span class="number">1</span><div class="card-title mt-3">Hỏi bối cảnh</div><div class="card-copy">Ai hỏi? Vướng ở bước nào?</div></div>
+  <div class="card card-cyan"><span class="number" style="background:var(--cyan)">2</span><div class="card-title mt-3">Chọn tài liệu</div><div class="card-copy">Dùng nội dung đã được duyệt.</div></div>
+  <div class="card card-purple"><span class="number" style="background:var(--purple)">3</span><div class="card-title mt-3">Đặt câu hỏi</div><div class="card-copy">Dùng đúng câu hỏi khách nêu.</div></div>
+  <div class="card card-lime"><span class="number" style="background:#77a51b">4</span><div class="card-title mt-3">Kiểm chứng</div><div class="card-copy">So câu trả lời với nguồn.</div></div>
+  <div class="card card-orange"><span class="number" style="background:#df791e">5</span><div class="card-title mt-3">Chuyển tiếp</div><div class="card-copy">Cho xem chat Helpdesk; ticket demo bằng Organization Admin (tạo, xem, trao đổi ticket của mình) hoặc Administrator (inbox, phản hồi, chỉnh trạng thái).</div></div>
+</div>
+<div class="card mt-5" style="background:#14213d;color:white;border:0">
+  <div class="pill" style="background:#23395f;color:#dce8ff;border-color:#3b5782">CÂU DẪN DEMO</div>
+  <div style="font-size:1.2rem;line-height:1.55;font-weight:750;margin-top:.8rem">“Anh/chị cho em một câu hỏi mà nhân viên hoặc khách hàng thường phải nhờ người khác trả lời. Mình sẽ thử trên tài liệu được phép dùng.”</div>
+</div>
+</div>
+
+---
+
+<div class="slide-body">
+<div class="eyebrow">14 · USE CASE</div>
+# Bắt đầu nhỏ theo nhóm câu hỏi
+<p class="lead">Đây là ví dụ để khám phá nhu cầu, không phải cam kết mọi nội dung đều phù hợp ngay.</p>
+<div class="grid grid-cols-3 gap-4 mt-5">
+  <div class="card card-blue"><div style="font-size:2rem">🧰</div><div class="card-title mt-3">IT nội bộ</div><div class="card-copy">Hướng dẫn tài khoản, thiết bị, phần mềm và quy trình IT.</div><div class="topic mt-3">Người mua gợi ý: IT / Helpdesk</div></div>
+  <div class="card card-cyan"><div style="font-size:2rem">📋</div><div class="card-title mt-3">Quy trình nhân viên</div><div class="card-copy">Nội quy, biểu mẫu và quy trình nội bộ được phép chia sẻ.</div><div class="topic mt-3">Người mua gợi ý: HR / Operations</div></div>
+  <div class="card card-purple"><div style="font-size:2rem">🛍️</div><div class="card-title mt-3">Hỏi đáp website</div><div class="card-copy">Thông tin sản phẩm/dịch vụ phù hợp với nội dung được duyệt.</div><div class="topic mt-3">Người mua gợi ý: CS / Marketing</div></div>
+</div>
+<div class="tip mt-5">Mở rộng sang Legal, Finance hoặc nghiệp vụ chuyên môn khi xác nhận được quyền truy cập, tài liệu nguồn và người duyệt nội dung.</div>
+</div>
+
+---
+
+<div class="slide-body">
+<div class="eyebrow">15 · KHẢO SÁT VÀ PILOT</div>
+# Sáu câu hỏi để chốt phạm vi phù hợp
+<div class="grid grid-cols-2 gap-3 mt-4">
+  <div class="card"><div class="role-head"><span class="number">1</span><div class="card-title">Ai dùng đầu tiên?</div></div><div class="card-copy">Nhân viên nội bộ, Helpdesk hay khách website?</div></div>
+  <div class="card"><div class="role-head"><span class="number">2</span><div class="card-title">Câu hỏi nào ưu tiên?</div></div><div class="card-copy">Chọn một nhóm việc cụ thể để demo và thử nghiệm.</div></div>
+  <div class="card"><div class="role-head"><span class="number">3</span><div class="card-title">Tài liệu ở đâu, ai duyệt?</div></div><div class="card-copy">Xác nhận nguồn, chủ sở hữu và lịch cập nhật.</div></div>
+  <div class="card"><div class="role-head"><span class="number">4</span><div class="card-title">Có phân quyền nội dung không?</div></div><div class="card-copy">Phòng ban, dữ liệu nhạy cảm, người được phép xem.</div></div>
+  <div class="card"><div class="role-head"><span class="number">5</span><div class="card-title">Khi AI chưa giải quyết thì sao?</div></div><div class="card-copy">Ai nhận, qua chat hay ticket, ai chịu trách nhiệm tiếp?</div></div>
+  <div class="card"><div class="role-head"><span class="number">6</span><div class="card-title">Đo thử nghiệm bằng gì?</div></div><div class="card-copy">Chọn tiêu chí cùng khách: độ bao phủ, mức hữu ích, thời gian xử lý hoặc lượng chuyển tiếp.</div></div>
+</div>
+<div class="tip mt-4">Đặt baseline và mục tiêu cùng khách hàng. Không lấy con số minh họa trong slide cũ làm cam kết thương mại.</div>
+</div>
+
+---
+
+<div class="slide-body">
+<div class="eyebrow">16 · CHỐT CÂU CHUYỆN</div>
+# Điều Sale cần nhớ
+<div class="grid grid-cols-3 gap-4 mt-5">
+  <div class="card card-blue"><div class="big-number">01</div><div class="card-title mt-3">Bán đúng vấn đề</div><div class="card-copy">Hỏi trước khi demo; chọn một nhóm câu hỏi khách xác nhận.</div></div>
+  <div class="card card-cyan"><div class="big-number" style="color:var(--cyan)">02</div><div class="card-title mt-3">Nói rõ từng Role</div><div class="card-copy">Admin quản lý; Helpdesk xử lý; Staff/Guest sử dụng theo phạm vi.</div></div>
+  <div class="card card-orange"><div class="big-number" style="color:#df791e">03</div><div class="card-title mt-3">Để dữ liệu chứng minh</div><div class="card-copy">Demo bằng tài liệu được duyệt; đo pilot trước khi nói về hiệu quả.</div></div>
+</div>
+<div class="mt-7 rounded-3xl p-6" style="background:#14213d;color:white">
+  <div class="eyebrow">KẾT LẠI</div>
+  <div style="font-size:1.55rem;line-height:1.35;font-weight:850;margin-top:.5rem">KMS kết nối tri thức, AI và đội hỗ trợ<br><span style="color:#b8ed55">trong một luồng có thể kiểm soát.</span></div>
+  <div style="color:#c8d5ef;font-size:.9rem;margin-top:.8rem">Câu hỏi tiếp theo: nhóm người dùng và nhóm câu hỏi nào khách muốn thử đầu tiên?</div>
+</div>
+</div>
