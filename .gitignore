@@ -19,3 +19,4 @@ components.d.ts
 .svelte-kit-output
 .svelte-kit-dev
 .svelte-kit-dev-server
+graft
